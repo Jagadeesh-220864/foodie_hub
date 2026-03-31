@@ -1,0 +1,233 @@
+/* Custom CSS for Foodie Hub */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary-color: #ff4757;
+  --primary-hover: #ff6b81;
+  --bg-light: #f8f9fa;
+  --text-light: #2f3542;
+  --bg-dark: #1e2126;
+  --text-dark: #f1f2f6;
+  --card-dark: #2f3542;
+  --transition-speed: 0.3s;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  background-color: var(--bg-light);
+  color: var(--text-light);
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+body.dark-mode .navbar {
+  background-color: #17191d !important;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+}
+body.dark-mode .navbar-brand, body.dark-mode .nav-link, body.dark-mode .theme-toggle {
+  color: #fff !important;
+}
+
+body.dark-mode .card, body.dark-mode .modal-content, body.dark-mode .list-group-item {
+  background-color: var(--card-dark) !important;
+  color: var(--text-dark);
+  border-color: #4b5563;
+}
+
+body.dark-mode .form-control {
+  background-color: #3f4756;
+  color: #fff;
+  border-color: #57606f;
+}
+
+body.dark-mode .form-control:focus {
+  background-color: #4b5563;
+  color: #fff;
+}
+
+body.dark-mode .text-muted {
+  color: #ced6e0 !important;
+}
+
+body.dark-mode footer {
+  background-color: #17191d;
+  border-top: 1px solid #2f3542;
+}
+
+/* Loader */
+#loader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-light);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body.dark-mode #loader-wrapper {
+  background: var(--bg-dark);
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 71, 87, 0.2);
+  border-radius: 50%;
+  border-top-color: var(--primary-color);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Navbar */
+.navbar {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: padding var(--transition-speed);
+}
+.navbar-brand {
+  font-weight: 700;
+  color: var(--primary-color) !important;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--primary-color) !important;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  height: 90vh;
+  background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+.hero-overlay {
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Cards */
+.food-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  height: 100%;
+}
+.food-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+.food-card img {
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.food-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Image Carousel */
+.carousel-inner img {
+  height: 500px;
+  object-fit: cover;
+}
+
+/* Footer */
+footer {
+  background-color: #2f3542;
+  color: white;
+  padding: 40px 0 20px;
+}
+footer a {
+  color: #ced6e0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+footer a:hover {
+  color: var(--primary-color);
+}
+.social-links a {
+  font-size: 1.5rem;
+  margin: 0 10px;
+}
+
+/* Toast */
+.toast-container {
+  z-index: 1055;
+}
+
+/* General Buttons */
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  font-weight: 600;
+  padding: 10px 24px;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+.btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* Dark Mode Toggle */
+.theme-toggle {
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #2f3542;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Forms */
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(255, 71, 87, 0.25);
+}
+.error-msg {
+  color: #e74c3c;
+  font-size: 0.875rem;
+  display: none;
+  margin-top: 5px;
+}

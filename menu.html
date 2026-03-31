@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Foodie Hub</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="loader-wrapper">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fs-3" href="index.html">
+                <i class="fas fa-utensils me-2"></i>Foodie Hub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <span class="theme-toggle" id="theme-toggle" title="Toggle Dark/Light Mode">
+                            <i id="theme-toggle-icon" class="fas fa-moon"></i>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Our Menu</h1>
+            <p class="lead">Explore our delicious range of dishes curated just for you.</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Filtering and Search -->
+            <div class="row mb-5 align-items-center">
+                <div class="col-lg-8 mb-3 mb-lg-0">
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-primary filter-btn active rounded-pill px-4" data-filter="all">All</button>
+                        <button class="btn btn-outline-primary filter-btn rounded-pill px-4" data-filter="veg">Vegetarian</button>
+                        <button class="btn btn-outline-primary filter-btn rounded-pill px-4" data-filter="non-veg">Non-Veg</button>
+                        <button class="btn btn-outline-primary filter-btn rounded-pill px-4" data-filter="dessert">Desserts</button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-search text-muted"></i></span>
+                        <input type="text" id="searchInput" class="form-control border-start-0 ps-0" placeholder="Search dishes...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="row g-4" id="menuContainer">
+                <!-- Item 1 -->
+                <div class="col-md-6 col-lg-4 menu-item veg">
+                    <div class="card h-100 food-card">
+                        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Salad">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold">Fresh Garden Salad</h5>
+                                <span class="badge bg-success">Veg</span>
+                            </div>
+                            <p class="card-text text-muted small">Mixed greens, cherry tomatoes, cucumbers with balsamic dressing.</p>
+                            <h4 class="text-primary fw-bold mt-3 mb-3">$8.50</h4>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#foodModal1">Details</button>
+                                <button class="btn btn-primary btn-sm add-to-cart" data-item="Fresh Garden Salad">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="col-md-6 col-lg-4 menu-item non-veg">
+                    <div class="card h-100 food-card">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop" class="card-img-top" alt="Ribs">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold">BBQ Pork Ribs</h5>
+                                <span class="badge bg-danger">Non-Veg</span>
+                            </div>
+                            <p class="card-text text-muted small">Slow-cooked ribs basted in our house-made smoky BBQ sauce.</p>
+                            <h4 class="text-primary fw-bold mt-3 mb-3">$22.00</h4>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#foodModal2">Details</button>
+                                <button class="btn btn-primary btn-sm add-to-cart" data-item="BBQ Pork Ribs">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="col-md-6 col-lg-4 menu-item veg">
+                    <div class="card h-100 food-card">
+                        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?q=80&w=1974&auto=format&fit=crop" class="card-img-top" alt="Pasta">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold">Pesto Pasta</h5>
+                                <span class="badge bg-success">Veg</span>
+                            </div>
+                            <p class="card-text text-muted small">Penne pasta tossed in rich basil pesto with parmesan shavings.</p>
+                            <h4 class="text-primary fw-bold mt-3 mb-3">$14.50</h4>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#foodModal3">Details</button>
+                                <button class="btn btn-primary btn-sm add-to-cart" data-item="Pesto Pasta">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="col-md-6 col-lg-4 menu-item non-veg">
+                    <div class="card h-100 food-card">
+                        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Chicken">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold">Grilled Chicken</h5>
+                                <span class="badge bg-danger">Non-Veg</span>
+                            </div>
+                            <p class="card-text text-muted small">Herb-marinated grilled chicken breast served with roasted veg.</p>
+                            <h4 class="text-primary fw-bold mt-3 mb-3">$16.75</h4>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#foodModal4">Details</button>
+                                <button class="btn btn-primary btn-sm add-to-cart" data-item="Grilled Chicken">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="col-md-6 col-lg-4 menu-item dessert">
+                    <div class="card h-100 food-card">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1964&auto=format&fit=crop" class="card-img-top" alt="Cake">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold">Chocolate Lava</h5>
+                                <span class="badge bg-warning text-dark">Dessert</span>
+                            </div>
+                            <p class="card-text text-muted small">Warm molten chocolate cake paired with vanilla bean ice cream.</p>
+                            <h4 class="text-primary fw-bold mt-3 mb-3">$8.99</h4>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#foodModal5">Details</button>
+                                <button class="btn btn-primary btn-sm add-to-cart" data-item="Chocolate Lava Cake">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="col-md-6 col-lg-4 menu-item dessert">
+                    <div class="card h-100 food-card">
+                        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=1965&auto=format&fit=crop" class="card-img-top" alt="Cheesecake">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title fw-bold">NY Cheesecake</h5>
+                                <span class="badge bg-warning text-dark">Dessert</span>
+                            </div>
+                            <p class="card-text text-muted small">Classic New York style cheesecake with a strawberry glaze.</p>
+                            <h4 class="text-primary fw-bold mt-3 mb-3">$7.50</h4>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#foodModal6">Details</button>
+                                <button class="btn btn-primary btn-sm add-to-cart" data-item="NY Cheesecake">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="noResultsMsg" class="text-center mt-5" style="display: none;">
+                <h4 class="text-muted">No dishes found matching your search.</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Modal 1 -->
+    <div class="modal fade" id="foodModal1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold">Fresh Garden Salad</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded mb-3" alt="Salad">
+                    <p>A crisp, refreshing blend of seasonal greens, cherry tomatoes, cucumbers, and red onions. Tossed in our house-made balsamic vinaigrette. Perfect for a healthy start!</p>
+                    <p><strong>Calories:</strong> 150 kcal</p>
+                    <p><strong>Allergens:</strong> None</p>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary add-to-cart" data-item="Fresh Garden Salad" data-bs-dismiss="modal">Add to Cart - $8.50</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- (Other Modals structurally identical, omitting full content for brevity but ensuring the flow works) -->
+    <!-- Modal 2 -->
+    <div class="modal fade" id="foodModal2" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold">BBQ Pork Ribs</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop" class="img-fluid rounded mb-3" alt="Ribs">
+                    <p>Premium cut pork ribs slowly smoked for 8 hours over hickory wood, heavily basted in our tangy, sweet, and spicy BBQ sauce.</p>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary add-to-cart" data-item="BBQ Pork Ribs" data-bs-dismiss="modal">Add to Cart - $22.00</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add other 4 modals for completeness -->
+    <!-- Modal 3 -->
+    <div class="modal fade" id="foodModal3" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold">Pesto Pasta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?q=80&w=1974&auto=format&fit=crop" class="img-fluid rounded mb-3" alt="Pasta">
+                    <p>Classic Italian pasta dish prepared with fresh basil pesto, pine nuts, garlic, and extra virgin olive oil. Topped with grated parmesan.</p>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 4 -->
+    <div class="modal fade" id="foodModal4" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold">Grilled Chicken</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded mb-3" alt="Chicken">
+                    <p>Succulent chicken breast marinated in herbs, grilled to perfection, served alongside oven-roasted seasonal vegetables.</p>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 5 -->
+    <div class="modal fade" id="foodModal5" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold">Chocolate Lava</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=1964&auto=format&fit=crop" class="img-fluid rounded mb-3" alt="Lava Cake">
+                    <p>A decadent dessert option featuring a warm, gooey chocolate center surrounded by soft sponge cake. The perfect way to end your meal.</p>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal 6 -->
+    <div class="modal fade" id="foodModal6" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-bottom-0">
+                    <h5 class="modal-title fw-bold">NY Cheesecake</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=1965&auto=format&fit=crop" class="img-fluid rounded mb-3" alt="Cheesecake">
+                    <p>Rich, creamy classical New York style cheesecake with a buttery graham cracker crust and a sweet strawberry compote topping.</p>
+                </div>
+                <div class="modal-footer border-top-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="cartToast" class="toast align-items-center text-white bg-success border-0 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-bold">
+                    <i class="fas fa-check-circle me-2"></i><span id="cartToastBody">Item added to cart!</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="pt-5 mt-5">
+        <div class="container">
+            <div class="row text-white gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold mb-3"><i class="fas fa-utensils text-primary me-2"></i>Foodie Hub</h5>
+                    <p class="text-muted">Delivering happiness, one bite at a time. Serving fresh, delicious, and high-quality meals crafted with love.</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="menu.html">Menu</a></li>
+                        <li class="mb-2"><a href="about.html">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">Contact Info</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2 text-primary"></i> 123 Food Street, City, NY</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2 text-primary"></i> +1 234 567 8900</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2 text-primary"></i> hello@foodiehub.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <div class="social-links d-flex">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-3 border-secondary">
+            <div class="row align-items-center pb-3">
+                <div class="col-md-12 text-center">
+                    <p class="text-muted mb-0">&copy; 2026 Foodie Hub By Jagadeesh. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
